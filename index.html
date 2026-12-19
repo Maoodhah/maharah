@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار الإقراء</title>
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسار الإقراء">
+<meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;background:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px Tahoma,sans-serif;color:#5d6b68}
+</style>
+</head>
+<body>
+<div class="load" id="ld">جاري التحميل…</div>
+<script>
+// الصفحة تفتح تطبيق Apps Script داخلها، فما يطلع شريط جوجل.
+// رابط الطالب: ?k=رمزه  ·  رابط المشرف: ?a=رمزه. الرمز ينحفظ في الجوال عشان الأيقونة تفتح على اسمه.
+var APP = 'https://script.google.com/macros/s/AKfycbx8TIQrurUhNt5ykKFeoJQPPejlgP8_xe9jcN821h7nsCENEjGDtEfVwRhbqcRzskwm/exec';
+var q = new URLSearchParams(location.search), k = q.get('k'), a = q.get('a');
+try {
+  if (k) { localStorage.setItem('iqra-k', k); localStorage.removeItem('iqra-a'); }
+  else if (a) { localStorage.setItem('iqra-a', a); localStorage.removeItem('iqra-k'); }
+  else { k = localStorage.getItem('iqra-k'); a = localStorage.getItem('iqra-a'); }
+} catch (e) {}
+var f = document.createElement('iframe');
+f.src = APP + (a ? '?a=' + encodeURIComponent(a) : k ? '?k=' + encodeURIComponent(k) : '');
+f.allow = 'clipboard-write';
+f.title = 'مسار الإقراء';
+f.onload = function () { document.getElementById('ld').remove(); };
+document.body.appendChild(f);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
